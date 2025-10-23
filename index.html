@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deep-Sea Electrolysis Flowchart</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.8.0/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .diagram-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="diagram-container">
+        <h1>Deep-Sea Seawater Electrolysis by Polymetallic Nodules (CCZ Zone)</h1>
+        <pre class="mermaid">
+graph TD
+    %% Define the Start Point
+    A[Deep-Sea Floor (CCZ Zone) & Polymetallic Nodules] --> B;
+
+    %% Condition 1: Electrochemical Gradient
+    B(Metal Oxidation States Create Potential) --> C;
+
+    %% Condition 2: Voltage Generation
+    C{Nodule Surface Voltage $\le 0.95 \text{ V}$};
+    C --> D;
+
+    %% Critical Decision Point
+    D{Is Cluster Potential $\ge 1.4 \text{ eV}$ (Required for Splitting)?};
+
+    %% Path A: Successful Electrolysis (YES)
+    D -- YES --> E;
+    E[Clustered Nodules Act as Electrodes/Catalysts] --> F;
+    F[Electrochemical Reaction Initiated] --> G;
+
+    %% Final Output: Water Splitting Reaction
+    G((Water Splitting: $2\text{H}_2\text{O} \to 2\text{H}_2 \uparrow + \text{O}_2 \uparrow$));
+
+    %% Path B: Insufficient Voltage (NO)
+    D -- NO --> H;
+    H[Voltage Insufficient - Electrolysis does not occur];
+        </pre>
+    </div>
+
+    <script>
+        // Initialize Mermaid after the content has loaded
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default', // You can try 'dark', 'forest', or 'neutral'
+            flowchart: {
+                htmlLabels: false // For better rendering of math symbols
+            }
+        });
+    </script>
+
+</body>
+</html>
